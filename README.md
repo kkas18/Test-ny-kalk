@@ -1,64 +1,84 @@
-# Cifra — Precision Calculator PWA
+# Cifra – presis kalkulator-app
 
-A modern, installable calculator designed for Samsung phones (Galaxy S24 and similar).
-Standard and scientific modes, live result preview, history, memory, haptics, key sounds,
-dark / light / auto themes, and full offline support. No frameworks, no dependencies.
+Cifra er en moderne kalkulator du installerer på telefonen som en vanlig app
+(PWA, Progressive Web App). Den er laget med tanke på Samsung Galaxy (S24 og lignende),
+fungerer helt uten nett etter første åpning, og trenger ingen app-butikk.
 
-## Features
+## Funksjoner
 
-- Standard keypad with Samsung-style percent behavior (200 + 10% = 220)
-- Scientific panel: trig (DEG/RAD), inverse functions, powers, roots, ln, log, factorial,
-  parentheses, pi, e, reciprocal — automatically shown in landscape
-- Live result preview while typing; repeat-equals; auto-closed parentheses
-- History sheet: tap a result to insert, tap an expression to edit, swipe left to delete,
-  clear all with Undo
-- Memory keys (MC, MR, M+, M-) with a persistent memory chip
-- Tap the result to copy; swipe left on the display to backspace; hold backspace to erase
-- Dark, light and auto themes; synthesized key sounds with a one-tap mute; haptic feedback
-- Physical keyboard support (useful with Samsung DeX)
-- Installable PWA with a service worker: works fully offline after the first visit
-- Professional vector icons plus generated PNG icons (any, maskable, monochrome, Apple)
+- Standard tastatur med Samsung-lik prosent (200 + 10 % = 220)
+- Vitenskapelig panel: sin/cos/tan (DEG/RAD), inverse funksjoner, potenser, røtter,
+  ln, log, fakultet, parenteser, π, e og 1/x – vises automatisk i liggende modus
+- Svar vises mens du skriver, gjentatt «=» (5 + 3 = = = gir 8, 11, 14), og
+  parenteser lukkes automatisk
+- Historikk: trykk på et resultat for å sette det inn, trykk på et uttrykk for å
+  redigere det, sveip til venstre for å slette, «Tøm alt» med angre
+- Minnetaster (MC, MR, M+, M−)
+- Trykk på resultatet for å kopiere, sveip til venstre i displayet for å slette ett tegn,
+  hold inne slett-tasten for å slette fortløpende
+- Norsk eller engelsk etter telefonens språk, med desimalkomma på norsk
+- Mørkt, lyst og automatisk tema, tastelyd (kan slås av) og vibrasjon
+- Android-tilbakeknappen lukker historikken i stedet for å avslutte appen
+- Fysisk tastatur støttes (nyttig med Samsung DeX)
+- Snarveier fra app-ikonet: hold inne ikonet for «Vitenskapelig» og «Historikk»
 
-## Deploy via GitHub Pages (recommended)
+## Publisere med GitHub Pages (én gang)
 
-1. Create a new repository, for example `cifra`.
-2. Upload all files from this project, keeping the folder structure
-   (`icons/`, `css/`, `js/`, `tools/`, `.github/workflows/`, `.nojekyll`).
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment → Source**, select **GitHub Actions**.
-5. Push to `main` (or run the workflow manually from the Actions tab).
-   The workflow generates the PNG icons automatically and deploys the site.
-6. Your app is live at `https://YOUR-USERNAME.github.io/cifra/`.
+1. Gå til repoet på GitHub → **Settings** → **Pages**.
+2. Under **Build and deployment → Source** velger du **GitHub Actions**.
+3. Slå sammen endringene til `main` (eller kjør workflowen manuelt under **Actions**).
+   Workflowen kjører testene og publiserer appen.
+4. Appen ligger da på `https://<brukernavn>.github.io/<repo-navn>/`
+   (for dette repoet: `https://kkas18.github.io/Test-ny-kalk/`).
 
-## Install on a Galaxy S24
+## Installere på telefonen (Galaxy S24)
 
-- **Chrome:** open the site, then menu (three dots) → **Add to Home screen** / **Install app**.
-  An install button also appears in the app header when the browser offers it.
-- **Samsung Internet:** open the site, then menu → **Add page to** → **Home screen**.
+**Chrome:** Åpne adressen over → meny (⋮) → **Installer app** / **Legg til på startsiden**.
+En installer-knapp vises også øverst i appen når nettleseren tilbyr det.
 
-The app opens full screen, appears in the app drawer, and works without a connection.
+**Samsung Internet:** Åpne adressen → meny (☰) → **Legg til side på** → **Startskjerm**.
 
-## Alternative: deploy from a branch (no Actions)
+Appen får eget ikon i appskuffen, åpnes i fullskjerm og fungerer uten nett.
 
-1. Install Node 18+ locally and run:
+## Oppdatere appen
 
-       node tools/generate-icons.mjs
+Push til `main`. Workflowen gir hver publisering en unik versjon, så installerte
+apper viser automatisk «Ny versjon klar – Oppdater».
 
-2. Commit the generated PNG files in `icons/`.
-3. Settings → Pages → Source: **Deploy from a branch** → `main` / root.
+Publiserer du på en annen måte (uten workflowen), endre `VERSION` i `sw.js` for hver
+utgivelse – ellers fortsetter telefonene å bruke den gamle versjonen.
 
-## Updating the app
+## Utvikling
 
-Change `VERSION` in `sw.js` (for example `cifra-v1.0.1`) and push.
-Installed users receive an "Update ready — Refresh" prompt automatically.
+Ingen avhengigheter – kun Node 18 eller nyere.
 
-## Project structure
+```bash
+npm test
+```
 
-    index.html                  App shell
-    css/app.css                 Design system, layout, motion
-    js/app.js                   Parser/evaluator engine + UI
-    manifest.webmanifest        PWA manifest
-    sw.js                       Service worker (offline cache)
-    icons/*.svg                 Vector icons (any / maskable / monochrome / favicon)
-    tools/generate-icons.mjs    Zero-dependency PNG icon rasterizer
-    .github/workflows/deploy.yml  Pages deployment
+```bash
+npm run serve
+```
+
+`npm run serve` starter en lokal server på http://localhost:8080.
+`npm run icons` lager PNG-ikonene på nytt fra designet i `tools/generate-icons.mjs`.
+
+## Struktur
+
+    index.html                  Appskall
+    css/app.css                 Design, layout og animasjoner
+    js/engine.js                Regnemotor (parser, evaluering, tallformatering) – uten DOM
+    js/app.js                   Brukergrensesnitt, språk, historikk, PWA-logikk
+    manifest.webmanifest        PWA-manifest (navn, ikoner, snarveier)
+    sw.js                       Service worker (offline-cache, oppdateringer)
+    icons/                      Vektor- og PNG-ikoner (vanlig, maskable, monokrom, Apple)
+    fonts/                      Selvhostede skrifter (Inter, Space Grotesk – SIL OFL 1.1)
+    tests/engine.test.js        Automatiske tester for regnemotoren
+    tools/generate-icons.mjs    Ikongenerator uten avhengigheter
+    tools/serve.mjs             Lokal testserver
+    .github/workflows/deploy.yml  Test + publisering til GitHub Pages
+
+## Personvern
+
+Appen gjør ingen kall til tredjeparter. Skrifter ligger i appen, og historikk og
+innstillinger lagres kun lokalt på telefonen.

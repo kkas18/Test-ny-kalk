@@ -4,6 +4,24 @@
    mint success, amber memory, coral danger.
    ============================================================ */
 
+/* Self-hosted variable fonts (SIL Open Font License 1.1, see fonts/OFL.txt).
+   Bundled so the app looks right offline from the very first launch
+   and makes no third-party requests. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
 :root {
   --font-num: "Space Grotesk", "Roboto", system-ui, sans-serif;
   --font-ui: "Inter", "Roboto", system-ui, sans-serif;
@@ -113,7 +131,7 @@ button:focus-visible, [tabindex]:focus-visible {
 
 /* ---------- Ambient (desktop stage) ---------- */
 .orb, .grain { display: none; }
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 561px) {
   .orb { display: block; position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
   .o1 { width: 560px; height: 560px; left: 8%; top: -10%; background: radial-gradient(circle, rgba(62,123,255,.34), transparent 65%); animation: drift1 26s ease-in-out infinite alternate; }
   .o2 { width: 640px; height: 640px; right: 4%; bottom: -16%; background: radial-gradient(circle, rgba(124,92,255,.3), transparent 65%); animation: drift2 32s ease-in-out infinite alternate; }
@@ -137,7 +155,7 @@ button:focus-visible, [tabindex]:focus-visible {
 .app::before {
   content: ""; position: absolute; inset: 0; background: var(--glow-display); pointer-events: none;
 }
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 561px) {
   .app {
     width: 420px; height: min(880px, 94dvh);
     border-radius: 36px; border: 1px solid var(--line-strong);
@@ -213,7 +231,7 @@ button:focus-visible, [tabindex]:focus-visible {
   white-space: nowrap; min-height: 1.18em; cursor: pointer; border-radius: 10px;
   transition: color .15s;
 }
-@media (min-width: 760px) { .line-main { font-size: 52px; } }
+@media (min-width: 760px) and (min-height: 561px) { .line-main { font-size: 52px; } }
 .line-main sup, .line-sub sup, .hist-result sup { font-size: .55em; position: relative; top: -.55em; margin-left: 1px; letter-spacing: 0; }
 .line-main .op { color: var(--blue-text); }
 .line-main .par { color: var(--muted); }
@@ -269,7 +287,8 @@ button:focus-visible, [tabindex]:focus-visible {
 @media (hover: hover) { .mem-keys button:not(:disabled):hover { background: var(--surface2); color: var(--text); } }
 
 /* ---------- Keypad ---------- */
-.pad { flex: 1.42 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); position: relative; z-index: 5; }
+/* min-height: auto keeps every key row visible: the display shrinks first. */
+.pad { flex: 1.42 1 0; min-height: auto; display: flex; flex-direction: column; gap: var(--gap); position: relative; z-index: 5; }
 
 .sci-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .38s var(--ease-sheet); }
 .sci-wrap.open { grid-template-rows: 1fr; }
@@ -299,7 +318,7 @@ button:focus-visible, [tabindex]:focus-visible {
   animation: keyIn .5s var(--ease-pop) both;
   animation-delay: calc(var(--i) * 16ms + .12s);
 }
-@media (min-width: 760px) { .key { font-size: 26px; } }
+@media (min-width: 760px) and (min-height: 561px) { .key { font-size: 26px; } }
 .key .lbl { position: relative; z-index: 2; pointer-events: none; }
 .key .lbl sup { font-size: .6em; position: relative; top: -.4em; }
 .key .ic { width: 25px; height: 25px; position: relative; z-index: 2; pointer-events: none; }
@@ -463,6 +482,14 @@ html[data-theme="light"] .key:not(.eq) .ripple { background: radial-gradient(cir
 
 .noscript { position: fixed; inset: 0; display: grid; place-items: center; background: #05070D; color: #EDF2FC; font-family: system-ui; padding: 30px; text-align: center; z-index: 999; }
 
+/* ---------- Narrow phones (≤ 360 px) ---------- */
+@media (max-width: 360px) {
+  .toolbar { gap: 6px; }
+  .tool-chip { padding: 0 9px; }
+  .seg button { padding: 0 8px; }
+  .mem-keys button { min-width: 31px; padding: 0 4px; font-size: 11px; }
+}
+
 /* ---------- Compact height ---------- */
 @media (max-height: 740px) and (orientation: portrait) {
   :root { --key-min: 46px; --sci-min: 38px; --gap: 8px; }
@@ -485,7 +512,7 @@ html[data-theme="light"] .key:not(.eq) .ripple { background: radial-gradient(cir
   .toolbar { min-height: 32px; padding-bottom: 5px; }
   .tool-chip { display: none; }
   .mode-label { display: none; }
-  .pad { flex: 1; flex-direction: row; }
+  .pad { flex: 1; flex-direction: row; min-height: 0; }
   .sci-wrap { grid-template-rows: 1fr !important; flex: 1.08; min-width: 0; }
   .sci-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, minmax(30px, 1fr)); height: 100%; padding-bottom: 0 !important; }
   .basic-grid { flex: 1; grid-template-rows: repeat(5, minmax(30px, 1fr)); }
