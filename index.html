@@ -6,10 +6,11 @@
   <title>Cifra — Precision Calculator</title>
   <meta name="description" content="Cifra is a fast, precise, installable calculator with scientific mode, history, memory and full offline support.">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Cifra">
   <meta name="theme-color" id="metaTheme" content="#05070D">
+  <meta name="color-scheme" content="dark light">
+  <meta name="format-detection" content="telephone=no">
   <meta property="og:title" content="Cifra — Precision Calculator">
   <meta property="og:description" content="A crisp, installable calculator with scientific mode, history and offline support.">
   <meta property="og:type" content="website">
@@ -17,10 +18,20 @@
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="./fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/app.css">
+  <script>
+    /* Apply the saved theme before first paint to avoid a dark/light flash. */
+    (function () {
+      try {
+        var d = JSON.parse(localStorage.getItem('cifra:v1') || 'null');
+        var th = d && d.theme;
+        if (th !== 'dark' && th !== 'light') th = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', th);
+      } catch (e) { /* storage blocked: keep default */ }
+    })();
+  </script>
 </head>
 <body>
 
@@ -63,52 +74,52 @@
         <span class="wordmark">Cifra</span>
       </div>
       <div class="top-actions">
-        <button class="icon-btn install-btn" id="btnInstall" hidden aria-label="Install Cifra" title="Install app">
-          <svg class="ic"><use href="#i-install"/></svg><span class="pulse-dot"></span>
+        <button type="button" class="icon-btn install-btn" id="btnInstall" hidden aria-label="Install Cifra" title="Install app" data-i18n-aria="aria.install" data-i18n-title="title.install">
+          <svg class="ic" aria-hidden="true"><use href="#i-install"/></svg><span class="pulse-dot"></span>
         </button>
-        <button class="icon-btn" id="btnSound" aria-label="Sound on" aria-pressed="true" title="Key sounds">
-          <svg class="ic"><use id="soundUse" href="#i-sound"/></svg>
+        <button type="button" class="icon-btn" id="btnSound" aria-label="Sound on" aria-pressed="true" title="Key sounds" data-i18n-title="title.sound">
+          <svg class="ic" aria-hidden="true"><use id="soundUse" href="#i-sound"/></svg>
         </button>
-        <button class="icon-btn" id="btnTheme" aria-label="Theme: auto" title="Theme">
-          <svg class="ic"><use id="themeUse" href="#i-auto"/></svg>
+        <button type="button" class="icon-btn" id="btnTheme" aria-label="Theme: auto" title="Theme">
+          <svg class="ic" aria-hidden="true"><use id="themeUse" href="#i-auto"/></svg>
         </button>
-        <button class="icon-btn" id="btnHistory" aria-label="Open history" title="History">
-          <svg class="ic"><use href="#i-history"/></svg>
+        <button type="button" class="icon-btn" id="btnHistory" aria-label="Open history" title="History" data-i18n-aria="aria.history" data-i18n-title="title.history">
+          <svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>
         </button>
       </div>
     </header>
 
-    <section class="display" id="display" aria-label="Calculator display">
+    <section class="display" id="display" aria-label="Calculator display" data-i18n-aria="aria.display">
       <div class="chips">
-        <button class="chip chip-mem" id="chipMem" hidden title="Insert memory value">M</button>
+        <button type="button" class="chip chip-mem" id="chipMem" hidden title="Insert memory value" data-i18n-title="aria.memChip" data-i18n-aria="aria.memChip">M</button>
         <span class="chip chip-paren" id="chipParen" hidden></span>
       </div>
       <div class="line-top" id="lineTop" aria-hidden="true"></div>
       <div class="expr-wrap" id="exprWrap">
-        <div class="line-main" id="lineMain" tabindex="0" role="button" aria-label="Current value. Tap to copy.">0</div>
+        <div class="line-main" id="lineMain" tabindex="0" role="button" aria-label="Current value. Tap to copy." data-i18n-aria="aria.current">0</div>
       </div>
       <div class="line-sub" id="lineSub"></div>
       <span class="sr-only" id="announcer" role="status" aria-live="polite"></span>
     </section>
 
     <div class="toolbar">
-      <button class="tool-chip" id="btnSci" aria-pressed="false" aria-label="Toggle scientific keys">
+      <button type="button" class="tool-chip" id="btnSci" aria-pressed="false" aria-label="Toggle scientific keys" data-i18n-aria="aria.sci">
         <span class="fx">fx</span>
-        <svg class="ic chev"><use href="#i-chev"/></svg>
+        <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>
       </button>
-      <div class="seg" id="angleSeg" hidden role="group" aria-label="Angle unit">
-        <button data-angle="deg" class="on">DEG</button><button data-angle="rad">RAD</button>
+      <div class="seg" id="angleSeg" hidden role="group" aria-label="Angle unit" data-i18n-aria="aria.angle">
+        <button type="button" data-angle="deg" class="on">DEG</button><button type="button" data-angle="rad">RAD</button>
       </div>
-      <span class="mode-label" id="modeLabel">Standard</span>
-      <div class="mem-keys" id="memKeys" hidden role="group" aria-label="Memory">
-        <button data-k="mc" id="btnMC" aria-label="Memory clear">MC</button>
-        <button data-k="mr" id="btnMR" aria-label="Memory recall">MR</button>
-        <button data-k="mplus" aria-label="Memory add">M+</button>
-        <button data-k="mminus" aria-label="Memory subtract">M−</button>
+      <span class="mode-label" id="modeLabel" data-i18n="mode.standard">Standard</span>
+      <div class="mem-keys" id="memKeys" hidden role="group" aria-label="Memory" data-i18n-aria="aria.memory">
+        <button type="button" data-k="mc" id="btnMC" aria-label="Memory clear" data-i18n-aria="aria.mc">MC</button>
+        <button type="button" data-k="mr" id="btnMR" aria-label="Memory recall" data-i18n-aria="aria.mr">MR</button>
+        <button type="button" data-k="mplus" aria-label="Memory add" data-i18n-aria="aria.mplus">M+</button>
+        <button type="button" data-k="mminus" aria-label="Memory subtract" data-i18n-aria="aria.mminus">M−</button>
       </div>
     </div>
 
-    <section class="pad" id="pad" aria-label="Keypad">
+    <section class="pad" id="pad" aria-label="Keypad" data-i18n-aria="aria.keypad">
       <div class="sci-wrap" id="sciWrap">
         <div class="sci-grid" id="sciGrid"></div>
       </div>
@@ -117,29 +128,30 @@
 
     <footer class="statusline">
       <span class="net-dot" id="netDot"></span>
-      <span id="netLabel">Offline ready</span>
+      <span id="netLabel">&nbsp;</span>
       <span class="sep">·</span>
-      <span>Cifra 1.0.0</span>
+      <span id="appVersion">Cifra</span>
     </footer>
 
     <div class="scrim" id="scrim"></div>
 
-    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Calculation history">
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Calculation history" data-i18n-aria="hist.dialog">
       <div class="grab-zone" id="grabZone"><div class="grab"></div></div>
       <header class="sheet-head">
-        <h2>History</h2>
-        <button class="clear-btn" id="btnClearHist">
-          <svg class="ic"><use href="#i-trash"/></svg><span>Clear all</span>
+        <h2 data-i18n="hist.title">History</h2>
+        <button type="button" class="clear-btn" id="btnClearHist">
+          <svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="hist.clear">Clear all</span>
         </button>
       </header>
       <div class="hist-list" id="histList"></div>
-      <footer class="sheet-foot">Tap a result to insert it · Tap an expression to edit · Swipe a row left to delete</footer>
+      <footer class="sheet-foot" data-i18n="hist.foot">Tap a result to insert it · Tap an expression to edit · Swipe a row left to delete</footer>
     </section>
 
     <div class="toast-zone" id="toasts" aria-live="polite"></div>
   </main>
 
-  <noscript><div class="noscript">Cifra requires JavaScript to run. Please enable it in your browser settings.</div></noscript>
+  <noscript><div class="noscript" lang="nb">Cifra trenger JavaScript. Slå det på i nettleserinnstillingene. / Cifra requires JavaScript to run.</div></noscript>
+  <script src="./js/engine.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
